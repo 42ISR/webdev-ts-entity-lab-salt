@@ -1,4 +1,5 @@
 import { create } from "axios"
+import type { IAnime, IStrapiResponse } from "../types"
 
 export const API_URL = import.meta.env.VITE_API_URL
 const API_TOKEN = import.meta.env.VITE_API_TOKEN
@@ -10,8 +11,15 @@ const apiInstance = create({
     },
 })
 
-const getEntity = () => {
-    return 1
+const getAnime = async () => {
+    const res = await apiInstance.get<IStrapiResponse<IAnime>>("/cars-kms", {
+        params: {
+            populate: "*"
+        }
+    })
+    
+    console.log(res.data)
+    return res.data
 }
 
-export const api = { getEntity }
+export const api = { getAnime }
